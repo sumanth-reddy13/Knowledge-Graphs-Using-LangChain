@@ -1,0 +1,127 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 1200px;
+                 background-color: #222222;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"font": {"color": "white"}, "group": "Person", "id": "Sumanth Damma", "image": "./images/myImage.jpeg", "label": "Sumanth Damma", "shape": "image", "title": "Person"}, {"font": {"color": "white"}, "group": "Year", "id": "2000", "label": "2000", "shape": "dot", "title": "Year"}, {"font": {"color": "white"}, "group": "Occupation", "id": "Software Engineer", "label": "Software Engineer", "shape": "dot", "title": "Occupation"}, {"font": {"color": "white"}, "group": "Organization", "id": "Insitute Of Aeronautical Engineering", "label": "Insitute Of Aeronautical Engineering", "shape": "dot", "title": "Organization"}, {"font": {"color": "white"}, "group": "Field", "id": "Computer Science", "label": "Computer Science", "shape": "dot", "title": "Field"}, {"font": {"color": "white"}, "group": "Organization", "id": "Droame", "label": "Droame", "shape": "dot", "title": "Organization"}, {"font": {"color": "white"}, "group": "Organization", "id": "Arista Networks", "label": "Arista Networks", "shape": "dot", "title": "Organization"}, {"font": {"color": "white"}, "group": "Person", "id": "Jyoshna Damma", "label": "Jyoshna Damma", "shape": "dot", "title": "Person"}, {"font": {"color": "white"}, "group": "Year", "id": "1996", "label": "1996", "shape": "dot", "title": "Year"}, {"font": {"color": "white"}, "group": "Organization", "id": "Sri Indu College", "label": "Sri Indu College", "shape": "dot", "title": "Organization"}]);
+                  edges = new vis.DataSet([{"arrows": "to", "from": "Sumanth Damma", "label": "BORN_IN", "to": "2000"}, {"arrows": "to", "from": "Sumanth Damma", "label": "IS_A", "to": "Software Engineer"}, {"arrows": "to", "from": "Sumanth Damma", "label": "STUDIED_AT", "to": "Insitute Of Aeronautical Engineering"}, {"arrows": "to", "from": "Sumanth Damma", "label": "MAJOR", "to": "Computer Science"}, {"arrows": "to", "from": "Sumanth Damma", "label": "WORKED_AT", "to": "Droame"}, {"arrows": "to", "from": "Sumanth Damma", "label": "WORKS_AT", "to": "Arista Networks"}, {"arrows": "to", "from": "Sumanth Damma", "label": "SIBLING_OF", "to": "Jyoshna Damma"}, {"arrows": "to", "from": "Jyoshna Damma", "label": "BORN_IN", "to": "1996"}, {"arrows": "to", "from": "Jyoshna Damma", "label": "STUDIED_AT", "to": "Sri Indu College"}, {"arrows": "to", "from": "Jyoshna Damma", "label": "MAJOR", "to": "Computer Science"}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"physics": {"forceAtlas2Based": {"gravitationalConstant": -100, "centralGravity": 0.01, "springLength": 200, "springConstant": 0.08}, "minVelocity": 0.75, "solver": "forceAtlas2Based"}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
