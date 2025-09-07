@@ -1,13 +1,18 @@
+import os
 
+from dotenv import load_dotenv
 from langchain_experimental.graph_transformers import LLMGraphTransformer
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.documents import Document
 from pyvis.network import Network
+from langchain_neo4j import Neo4jGraph
 
+load_dotenv()
 
 llm = ChatGoogleGenerativeAI(model="gemini-2.5-pro")
 llm_transformer = LLMGraphTransformer(llm=llm)
 
+graph = Neo4jGraph(refresh_schema=False)
 
 text = """
 Sumanth Damma, born in 2000, is a Software Engineer. 
@@ -21,6 +26,8 @@ documents = [Document(page_content=text)]
 graph_documents = llm_transformer.convert_to_graph_documents(documents)
 # print(f"Nodes:{graph_documents[0].nodes}")
 # print(f"Relationships:{graph_documents[0].relationships}")
+
+graph.add_graph_documents(graph_documents)
 
 def visualize_graph(graph_document):
 

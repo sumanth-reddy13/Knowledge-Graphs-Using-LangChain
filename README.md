@@ -1,3 +1,5 @@
 #PROJECT SUMMARY
 
-This is a code to create Knowledge graphs from text using langchain and creating visualization of the graph using PyVis. 
+A Sample project to create Knowledge graphs from plain text using LangChain and creating visualization of the graph using PyVis. 
+
+Neo4J DB to store the graph. 
